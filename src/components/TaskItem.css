@@ -1,0 +1,150 @@
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+  transition: all 0.2s ease;
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.task-item:hover {
+  border-bottom-color: var(--border-dark);
+}
+
+.task-item.completed {
+  opacity: 0.4;
+}
+
+.task-item.deleting {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.task-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  flex: 1;
+}
+
+.checkbox-container {
+  position: relative;
+  cursor: pointer;
+  margin-top: 0.125rem;
+}
+
+.task-checkbox {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.checkmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--border-dark);
+  background: var(--bg);
+  transition: all 0.2s ease;
+}
+
+.task-checkbox:checked ~ .checkmark {
+  background: var(--text);
+  border-color: var(--text);
+}
+
+.check-icon {
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.task-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  cursor: pointer;
+}
+
+.task-title {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text);
+  transition: all 0.2s ease;
+  line-height: 1.5;
+}
+
+.task-description {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+.task-date {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.strikethrough {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.edit-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 400;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  transition: all 0.2s ease;
+  font-family: 'Times New Roman', Times, serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.edit-btn:hover {
+  color: var(--text);
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.5rem;
+  font-weight: 300;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  line-height: 1;
+}
+
+.delete-btn:hover {
+  color: var(--text);
+}

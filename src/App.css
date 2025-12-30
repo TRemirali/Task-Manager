@@ -1,0 +1,241 @@
+.app {
+  min-height: 100vh;
+  padding: 4rem 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.app.split-mode {
+  max-width: 100%;
+  padding: 4rem 0;
+}
+
+.app.split-mode .app-header {
+  padding: 0 2rem;
+  margin-bottom: 3rem;
+}
+
+.app-header {
+  margin-bottom: 4rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1rem;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.layout-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 1rem;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+  font-weight: 300;
+}
+
+.layout-toggle:hover {
+  border-color: var(--border-dark);
+  background: var(--hover);
+}
+
+.layout-toggle.active {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.app-header h1 {
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 1.2rem;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.theme-toggle:hover {
+  border-color: var(--border-dark);
+  background: var(--hover);
+}
+
+.app-container {
+  background: var(--bg);
+  padding: 0;
+}
+
+.app-container.split-layout {
+  display: grid;
+  grid-template-columns: 50% 50%;
+  gap: 0;
+  max-width: 100%;
+  padding: 0 2rem;
+}
+
+.split-left {
+  display: flex;
+  flex-direction: column;
+  padding-right: 2rem;
+  border-right: 1px solid var(--border);
+}
+
+.split-right {
+  display: flex;
+  flex-direction: column;
+  padding-left: 2rem;
+}
+
+.split-header {
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.split-left .task-list {
+  flex: 1;
+}
+
+.split-right .calendar-view {
+  flex: 1;
+}
+
+.view-switcher {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  justify-content: center;
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.view-switcher button {
+  padding: 0.5rem 1rem;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 400;
+  transition: all 0.2s ease;
+  color: var(--text-secondary);
+  font-family: 'Times New Roman', Times, serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.view-switcher button:hover {
+  color: var(--text);
+}
+
+.view-switcher button.active {
+  color: var(--text);
+  border-bottom: 1px solid var(--border-dark);
+  padding-bottom: 0.5rem;
+}
+
+.separator {
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+.add-task-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border-dark);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1.5rem;
+  font-weight: 300;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Times New Roman', Times, serif;
+  line-height: 1;
+}
+
+.add-task-btn:hover {
+  background: var(--hover);
+  border-color: var(--text);
+}
+
+@media (max-width: 1024px) {
+  .app-container.split-layout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding: 0 2rem;
+  }
+
+  .split-left,
+  .split-right {
+    padding: 0;
+    border: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .app {
+    padding: 2rem 1rem;
+  }
+
+  .app-header h1 {
+    font-size: 1.25rem;
+  }
+
+  .view-switcher {
+    margin-bottom: 2rem;
+  }
+
+  .add-task-btn {
+    bottom: 1rem;
+    right: 1rem;
+    width: 40px;
+    height: 40px;
+    font-size: 1.25rem;
+  }
+
+  .app-container.split-layout {
+    gap: 2rem;
+  }
+}
+
